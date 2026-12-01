@@ -1,3 +1,4 @@
+
 package com.sistemagestaodeencomendas.cliente.mapper;
 
 import com.sistemagestaodeencomendas.cliente.dto.ClienteDTO;
@@ -17,6 +18,7 @@ public class ClienteMapper {
 
     public ClienteDTO toDTO(Cliente cliente) {
         return new ClienteDTO(
+                cliente.getId(),
                 cliente.getNome(),
                 cliente.getCpf(),
                 cliente.getEmail()

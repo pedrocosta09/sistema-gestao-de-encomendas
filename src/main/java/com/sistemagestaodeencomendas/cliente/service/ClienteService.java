@@ -1,11 +1,15 @@
+
 package com.sistemagestaodeencomendas.cliente.service;
 
 import com.sistemagestaodeencomendas.cliente.dto.ClienteDTO;
 import com.sistemagestaodeencomendas.cliente.entity.Cliente;
 import com.sistemagestaodeencomendas.cliente.mapper.ClienteMapper;
 import com.sistemagestaodeencomendas.cliente.repository.ClienteRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -22,8 +26,16 @@ public class ClienteService {
         this.clienteMapper = clienteMapper;
     }
 
+    @Transactional
     public ClienteDTO cadastrar(ClienteDTO dto) {
+
         Cliente cliente = clienteMapper.toEntity(dto);
+
+        if (clienteRepository.existsByCpf(cliente.getCpf())) {
+            throw new IllegalStateException(
+                    "Já existe um cliente cadastrado com esse CPF."
+            );
+        }
 
         Cliente clienteSalvo = clienteRepository.save(cliente);
 
@@ -31,9 +43,37 @@ public class ClienteService {
     }
 
     public List<ClienteDTO> listar() {
-        return clienteRepository.findAll()
-                .stream()
-                .map(clienteMapper::toDTO)
-                .toList();
+
+        List<Cliente> clientes = clienteRepository.findAll();
+
+        List<ClienteDTO> clientesDTO = new ArrayList<>();
+
+        for (Cliente cliente : clientes) {
+            clientesDTO.add(clienteMapper.toDTO(cliente));
+        }
+
+        return clientesDTO;
+    }
+
+    @Transactional
+    public ClienteDTO atualizar(Long id, ClienteDTO dto) {
+
+        Cliente cliente = clienteRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Cliente não encontrado: " + id));
+
+        if (clienteRepository.existsByCpfAndIdNot(dto.cpf().trim(), id)) {
+            throw new IllegalStateException(
+                    "Esse CPF já pertence a outro cliente."
+            );
+        }
+
+        cliente.atualizarContato(dto.nome(), dto.cpf());
+
+        cliente.atualizarEmail(dto.email());
+
+        Cliente clienteAtualizado = clienteRepository.save(cliente);
+
+        return clienteMapper.toDTO(clienteAtualizado);
     }
 }

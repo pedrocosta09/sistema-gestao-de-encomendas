@@ -1,10 +1,15 @@
+
 package com.sistemagestaodeencomendas.cliente.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import org.hibernate.validator.constraints.br.CPF;
 
 public record ClienteDTO(
+
+        @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+        Long id,
 
         @NotBlank(message = "O nome é obrigatório")
         String nome,

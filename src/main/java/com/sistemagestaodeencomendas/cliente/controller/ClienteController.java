@@ -1,9 +1,12 @@
+
 package com.sistemagestaodeencomendas.cliente.controller;
 
 import com.sistemagestaodeencomendas.cliente.dto.ClienteDTO;
 import com.sistemagestaodeencomendas.cliente.service.ClienteService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,13 +22,27 @@ public class ClienteController {
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public ClienteDTO cadastrar(@Valid @RequestBody ClienteDTO dto) {
-        return clienteService.cadastrar(dto);
+    public ResponseEntity<ClienteDTO> cadastrar(
+            @Valid @RequestBody ClienteDTO dto) {
+
+        ClienteDTO cliente = clienteService.cadastrar(dto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(cliente);
     }
 
     @GetMapping
-    public List<ClienteDTO> listar() {
-        return clienteService.listar();
+    public ResponseEntity<List<ClienteDTO>> listar() {
+
+        return ResponseEntity.ok(clienteService.listar());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ClienteDTO> atualizar(
+            @PathVariable @Positive(message = "O identificador deve ser positivo.") Long id,
+            @Valid @RequestBody ClienteDTO dto) {
+
+        ClienteDTO cliente = clienteService.atualizar(id, dto);
+
+        return ResponseEntity.ok(cliente);
     }
 }

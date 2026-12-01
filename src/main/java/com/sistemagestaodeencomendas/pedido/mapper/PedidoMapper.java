@@ -1,3 +1,4 @@
+
 package com.sistemagestaodeencomendas.pedido.mapper;
 
 import com.sistemagestaodeencomendas.itempedido.entity.ItemPedido;
@@ -8,6 +9,7 @@ import com.sistemagestaodeencomendas.pedido.entity.Pedido;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -23,10 +25,12 @@ public class PedidoMapper {
     }
 
     public PedidoResponseDTO toResponseDTO(Pedido pedido) {
-        List<ItemPedidoResponseDTO> itens = pedido.getItens()
-                .stream()
-                .map(this::toItemResponseDTO)
-                .toList();
+
+        List<ItemPedidoResponseDTO> itens = new ArrayList<>();
+
+        for (ItemPedido item : pedido.getItens()) {
+            itens.add(toItemResponseDTO(item));
+        }
 
         return new PedidoResponseDTO(
                 pedido.getId(),
