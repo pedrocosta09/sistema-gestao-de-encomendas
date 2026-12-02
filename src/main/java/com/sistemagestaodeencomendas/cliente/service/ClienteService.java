@@ -76,4 +76,20 @@ public class ClienteService {
 
         return clienteMapper.toDTO(clienteAtualizado);
     }
+
+    public ClienteDTO buscarPorId(Long id) {
+
+        Cliente cliente = clienteRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Cliente não encontrado: " + id));
+
+        return clienteMapper.toDTO(cliente);
+    }
+
+    public void excluir(Long id) {
+        Cliente cliente = clienteRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(                        "Cliente não encontrado: " + id));
+
+        clienteRepository.delete(cliente);
+    }
 }

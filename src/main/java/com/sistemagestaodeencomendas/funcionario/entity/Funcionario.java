@@ -40,6 +40,7 @@ public class Funcionario {
     }
 
     public void atualizarContato(String nome, String cpf) {
+
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException(
                     "O nome não pode estar vazio."
@@ -57,6 +58,7 @@ public class Funcionario {
     }
 
     public void alterarCargo(String novoCargo) {
+
         if (novoCargo == null || novoCargo.isBlank()) {
             throw new IllegalArgumentException(
                     "O cargo não pode estar vazio."
@@ -67,6 +69,7 @@ public class Funcionario {
     }
 
     public void desativar() {
+
         if (!ativo) {
             throw new IllegalStateException(
                     "O funcionário já está desativado."
@@ -77,6 +80,7 @@ public class Funcionario {
     }
 
     public void reativar() {
+
         if (ativo) {
             throw new IllegalStateException(
                     "O funcionário já está ativo."

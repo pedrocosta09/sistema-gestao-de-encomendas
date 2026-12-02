@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 @Service
 public class PedidoService {
@@ -95,11 +96,59 @@ public class PedidoService {
 
     @Transactional(readOnly = true)
     public PedidoResponseDTO buscarPorId(Long id) {
+        return pedidoMapper.toResponseDTO(obterPedido(id));
+    }
 
-        Pedido pedido = pedidoRepository.findById(id)
+    @Transactional
+    public PedidoResponseDTO aprovarArte(Long id) {
+        return executarAcao(id, Pedido::aprovarArte);
+    }
+
+    @Transactional
+    public PedidoResponseDTO confirmarPedido(Long id) {
+        return executarAcao(id, Pedido::confirmarPedido);
+    }
+
+    @Transactional
+    public PedidoResponseDTO iniciarProducao(Long id) {
+        return executarAcao(id, Pedido::iniciarProducao);
+    }
+
+    @Transactional
+    public PedidoResponseDTO concluirProducao(Long id) {
+        return executarAcao(id, Pedido::concluirProducao);
+    }
+
+    @Transactional
+    public PedidoResponseDTO marcarProntoParaEntrega(Long id) {
+        return executarAcao(id, Pedido::marcarProntoParaEntrega);
+    }
+
+    @Transactional
+    public PedidoResponseDTO registrarEntrega(Long id) {
+        return executarAcao(id, Pedido::registrarEntrega);
+    }
+
+    @Transactional
+    public PedidoResponseDTO cancelar(Long id) {
+        return executarAcao(id, Pedido::cancelar);
+    }
+
+    private PedidoResponseDTO executarAcao(
+            Long id, Consumer<Pedido> acao) {
+
+        Pedido pedido = obterPedido(id);
+
+        acao.accept(pedido);
+
+        Pedido pedidoSalvo = pedidoRepository.save(pedido);
+
+        return pedidoMapper.toResponseDTO(pedidoSalvo);
+    }
+
+    private Pedido obterPedido(Long id) {
+        return pedidoRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Pedido não encontrado: " + id));
-
-        return pedidoMapper.toResponseDTO(pedido);
     }
 }
