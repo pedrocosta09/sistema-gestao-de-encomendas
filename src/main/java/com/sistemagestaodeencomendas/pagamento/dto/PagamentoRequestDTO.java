@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 public record PagamentoRequestDTO(
 
         @NotNull(message = "O ID do pedido é obrigatório.")
+        @Positive(message = "O ID do pedido deve ser positivo.")
         Long pedidoId,
 
         @NotNull(message = "O valor do pagamento é obrigatório.")

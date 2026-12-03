@@ -1,10 +1,10 @@
-
 package com.sistemagestaodeencomendas.cliente.service;
 
 import com.sistemagestaodeencomendas.cliente.dto.ClienteDTO;
 import com.sistemagestaodeencomendas.cliente.entity.Cliente;
 import com.sistemagestaodeencomendas.cliente.mapper.ClienteMapper;
 import com.sistemagestaodeencomendas.cliente.repository.ClienteRepository;
+import com.sistemagestaodeencomendas.pedido.repository.PedidoRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,13 +17,16 @@ public class ClienteService {
 
     private final ClienteRepository clienteRepository;
     private final ClienteMapper clienteMapper;
+    private final PedidoRepository pedidoRepository;
 
     public ClienteService(
             ClienteRepository clienteRepository,
-            ClienteMapper clienteMapper) {
+            ClienteMapper clienteMapper,
+            PedidoRepository pedidoRepository) {
 
         this.clienteRepository = clienteRepository;
         this.clienteMapper = clienteMapper;
+        this.pedidoRepository = pedidoRepository;
     }
 
     @Transactional
@@ -86,9 +89,18 @@ public class ClienteService {
         return clienteMapper.toDTO(cliente);
     }
 
+    @Transactional
     public void excluir(Long id) {
+
         Cliente cliente = clienteRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException(                        "Cliente não encontrado: " + id));
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Cliente não encontrado: " + id));
+
+        if (pedidoRepository.existsByCliente_Id(id)) {
+            throw new IllegalStateException(
+                    "Não é possível excluir um cliente que possui pedidos vinculados."
+            );
+        }
 
         clienteRepository.delete(cliente);
     }

@@ -2,9 +2,9 @@
 package com.sistemagestaodeencomendas.funcionario.service;
 
 import com.sistemagestaodeencomendas.funcionario.entity.Funcionario;
-import com.sistemagestaodeencomendas.funcionario.entity.dto.FuncionarioDTO;
-import com.sistemagestaodeencomendas.funcionario.exception.CpfDuplicadoException;
-import com.sistemagestaodeencomendas.funcionario.exception.FuncionarioNaoEncontradoException;
+import com.sistemagestaodeencomendas.funcionario.dto.FuncionarioDTO;
+import com.sistemagestaodeencomendas.funcionario.controller.CpfDuplicadoException;
+import com.sistemagestaodeencomendas.funcionario.controller.FuncionarioNaoEncontradoException;
 import com.sistemagestaodeencomendas.funcionario.repository.FuncionarioRepository;
 
 import org.springframework.stereotype.Service;

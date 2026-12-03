@@ -2,7 +2,7 @@
 package com.sistemagestaodeencomendas.funcionario.controller;
 
 import com.sistemagestaodeencomendas.funcionario.entity.Funcionario;
-import com.sistemagestaodeencomendas.funcionario.entity.dto.FuncionarioDTO;
+import com.sistemagestaodeencomendas.funcionario.dto.FuncionarioDTO;
 import com.sistemagestaodeencomendas.funcionario.service.FuncionarioService;
 
 import jakarta.validation.Valid;

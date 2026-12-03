@@ -1,5 +1,5 @@
 
-package com.sistemagestaodeencomendas.funcionario.entity.dto;
+package com.sistemagestaodeencomendas.funcionario.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;

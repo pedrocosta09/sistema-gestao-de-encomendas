@@ -1,4 +1,4 @@
-package com.sistemagestaodeencomendas.funcionario.exception;
+package com.sistemagestaodeencomendas.funcionario.controller;
 
 public class CpfDuplicadoException extends RuntimeException {
 
